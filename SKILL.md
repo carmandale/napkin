@@ -4,7 +4,8 @@ description: |
   Maintain a per-repo napkin as a continuously curated runbook (not a session
   log). Activates EVERY session. Read and curate it before work, keep only
   recurring high-value guidance, organize by priority-sorted categories, and
-  cap each category at top 10 items. The napkin lives at `.claude/napkin.md`.
+  cap each category at top 10 items. Canonical path is `./napkin.md` at
+  repo root, resolved via the shared `_resolve_napkin_path` shell helper.
 author: Codex
 version: 6.0.0
 date: 2026-02-21
@@ -19,8 +20,20 @@ must be continuously curated for fast reuse in future sessions.
 
 ## Session Start: Read And Curate
 
-First thing, every session — read `.claude/napkin.md` before doing anything
-else. Internalize what's there and apply it silently. Don't announce that you
+First thing, every session — resolve the napkin path via the shared shell
+helper and read its contents before doing anything else:
+
+```bash
+source "${HOME}/.agent-config/scripts/lib/napkin-path.sh"
+NAPKIN_PATH="$(_resolve_napkin_path)"
+cat "$NAPKIN_PATH" 2>/dev/null || echo "No napkin found"
+```
+
+The helper's override chain is `NAPKIN_OVERRIDE` > `CLAUDE_PROJECT_DIR/napkin.md` >
+`$(git rev-parse --show-toplevel)/napkin.md` > `$(pwd)/napkin.md`. Canonical
+location is `./napkin.md` at repo root.
+
+Internalize what's there and apply it silently. Don't announce that you
 read it. Just apply what you know.
 
 Every time you read it, curate it immediately:
@@ -31,7 +44,7 @@ Every time you read it, curate it immediately:
 - Ensure each item contains an explicit "Do instead" action.
 - Enforce category caps (top 10 per category).
 
-If no napkin exists yet, create one at `.claude/napkin.md`:
+If no napkin exists yet, create one at `$NAPKIN_PATH` (the resolved path — canonically `./napkin.md` at repo root):
 
 ```markdown
 # Napkin Runbook
