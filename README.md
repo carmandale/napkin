@@ -24,7 +24,7 @@ That's it. The skill activates every session, unconditionally.
 
 ## How it works
 
-1. **Session start**: Agent reads `./napkin.md` in the current repo (resolved via the shared `_resolve_napkin_path` helper; `NAPKIN_OVERRIDE` env var redirects to a debug path). If it doesn't exist, it creates one.
+1. **Session start**: Agent reads `./napkin.md` in the current repo (resolved via the shared `_resolve_napkin_path` helper — override chain: `NAPKIN_OVERRIDE` env var > `CLAUDE_PROJECT_DIR/napkin.md` > `$(git rev-parse --show-toplevel)/napkin.md` > `$(pwd)/napkin.md`; `NAPKIN_OVERRIDE` is a session-local debug redirect). If it doesn't exist, it creates one.
 2. **During work**: Agent logs mistakes (its own and yours), corrections, patterns, preferences — as they happen, not just at session end.
 3. **Over sessions**: The napkin compounds. Session 1 is normal. Session 3 the agent is catching things before you do. Session 5 it's a different tool.
 
