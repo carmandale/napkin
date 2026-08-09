@@ -9,6 +9,7 @@ description: |
 author: Codex
 version: 6.0.0
 date: 2026-02-21
+disable-model-invocation: true  # claude-curation: spec-179
 ---
 
 # Napkin
